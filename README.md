@@ -291,6 +291,12 @@ Both A/A controls qualified within the declared 0.9 to 1.1 ratio band. The [raw 
 
 ---
 
+## How this was built
+
+RDG-Ephemeris is built by The AGI Studio, a one-person software company in Toronto. The code is written by AI coding agents (OpenAI Codex and Google Antigravity, under specifications and rulings issued from Claude Code) working from written specifications. Our practice is that a separate agent session, not the one that wrote a change, reviews it before it is merged. Shrish Manglik sets the direction and is accountable for what ships.
+
+This is a statement about method, not about quality. The tests in this repository are the record of what works.
+
 ## Distribution Boundaries, Governance & Contributing
 
 The wheel carries engine code, embedded Chebyshev DE440 data (`1550..2306 CE`), and licence notices. It excludes bulk raw `.bsp` kernels, local databases, and environment files. The build gate tests clean wheels and planted prohibited files before accepting a wheel. The source tree is scanned for copyleft-source markers and internal identifiers.
