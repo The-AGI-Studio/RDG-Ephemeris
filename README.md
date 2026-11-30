@@ -293,9 +293,9 @@ Both A/A controls qualified within the declared 0.9 to 1.1 ratio band. The [raw 
 
 ## How this was built
 
-RDG-Ephemeris is built by The AGI Studio, a one-person software company in Toronto. The code is written by AI coding agents working from written specifications. The founder of The AGI Studio sets the direction and is accountable for what ships.
+RDG-Ephemeris is built by The AGI Studio, a one-person software company in Toronto. The code is written with AI coding agents. The founder of The AGI Studio sets the direction and is accountable for what ships.
 
-This is a statement about method, not about quality. The tests in this repository are the record of what works.
+This is a statement about method, not about quality. The tests in this repository show what has been checked; a passing run does not mean there are no known defects.
 
 ## Distribution Boundaries, Governance & Contributing
 
