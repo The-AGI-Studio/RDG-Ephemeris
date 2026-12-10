@@ -101,6 +101,66 @@ def test_distributable_comparator_runner_and_locators_exist_and_pass_hygiene() -
         assert "bench/comparators/sota_head_to_head/requirements-external-venv.txt" in doc_text, doc_name
 
 
+def test_timing_claims_state_their_method_and_claim_no_speed_advantage() -> None:
+    """A ratio of retained timings is published as a ratio, never as a measured advantage.
+
+    The retained evidence holds one wall-clock span per comparator and per Python stream;
+    the native Rust and browser figures are the median of a few in-process rounds whose
+    individual times are not retained. With no repeat count, spread or interval on record,
+    the documents must say so beside every timing ratio. If the runner later records
+    repeats, invert this test: quote medians with their spread and drop the caveat.
+    """
+    evidence_text = (ROOT / "evidence" / "real-world-sota-head-to-head-benchmarks.json").read_text(
+        encoding="utf-8"
+    )
+    evidence = json.loads(evidence_text)
+    for absent_field in ("repeats", "iqr", "stdev", "rounds_ms"):
+        assert absent_field not in evidence_text.lower(), (
+            f"evidence now records {absent_field!r}: quote medians with spread and rewrite this contract"
+        )
+    stream = evidence["eval3_throughput_10000_charts_and_streaming"][
+        "workload_1000_epoch_7body_interactive_python_api"
+    ]
+    # The Astropy 1,000-epoch figure is ten times a 100-epoch run, not a measurement.
+    assert math.isclose(
+        stream["astropy_8_0_2_de440_bsp_scaled_1000_epochs_ms"],
+        10.0 * stream["astropy_8_0_2_de440_bsp_100_epochs_ms"],
+        rel_tol=1e-4,
+    )
+
+    docs = {
+        "README.md": (ROOT / "README.md").read_text(encoding="utf-8"),
+        "whitepaper": (ROOT / "docs" / "RDG-EPHEMERIS-WHITEPAPER-AND-BENCHMARKS.md").read_text(
+            encoding="utf-8"
+        ),
+    }
+    required = (
+        "one timing on one machine",
+        "no repeats",
+        "not a measured speed advantage",
+        "extrapolated from 100 epochs",
+    )
+    banned = (
+        "speedup",
+        "throughput advantage",
+        "best zero-download accuracy",
+        "highest zero-download accuracy",
+    )
+    for doc_name, doc_text in docs.items():
+        lowered = doc_text.lower()
+        for phrase in required:
+            assert phrase in lowered, f"{doc_name} lost the timing caveat {phrase!r}"
+        for phrase in banned:
+            assert phrase not in lowered, f"{doc_name} presents a single timing as a result: {phrase!r}"
+
+    headed = dict(docs)
+    headed["comparator README"] = (COMPARATOR_DIR / "README.md").read_text(encoding="utf-8")
+    for doc_name, doc_text in headed.items():
+        for line in doc_text.splitlines():
+            if line.startswith("#"):
+                assert "SOTA" not in line, f"{doc_name} heading still claims SOTA: {line[:80]}"
+
+
 def test_comparator_runner_verify_locators_executes_without_third_party_comparators(
     tmp_path: Path,
 ) -> None:

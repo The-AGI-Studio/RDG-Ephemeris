@@ -1,4 +1,4 @@
-# Isolated External-Environment SOTA Ephemeris Comparator Harness
+# Isolated External-Environment Ephemeris Comparator Harness
 
 This directory (`bench/comparators/sota_head_to_head/`) provides the distributable, isolated head-to-head benchmark runner, public-domain reference locators, and external-environment reproduction workflow behind [`evidence/real-world-sota-head-to-head-benchmarks.json`](../../../evidence/real-world-sota-head-to-head-benchmarks.json) and Section 6 of [`docs/RDG-EPHEMERIS-WHITEPAPER-AND-BENCHMARKS.md`](../../../docs/RDG-EPHEMERIS-WHITEPAPER-AND-BENCHMARKS.md).
 
